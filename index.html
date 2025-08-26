@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Ibadah Harian - PAI SD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #f0f9ff;
+      --primary: #22c55e; /* green */
+      --secondary:#60a5fa; /* blue */
+      --accent:#f59e0b; /* amber */
+      --text:#0f172a; /* slate-900 */
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    header{
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color:#fff;text-align:center;padding:32px 16px;position:sticky;top:0;z-index:10
+    }
+    header h1{margin:0;font-size:clamp(20px,3.5vw,36px)}
+    header p{margin:6px 0 0;opacity:.95}
+
+    .container{max-width:1100px;margin:0 auto;padding:16px}
+
+    .hero{display:grid;place-items:center;min-height:55vh;text-align:center}
+    .hero .card{background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:28px;max-width:720px}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:999px;padding:14px 24px;font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--accent);color:#1f2937}
+    .btn-primary:hover{filter:brightness(.95)}
+
+    nav.menu{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+    nav.menu button{background:#fff;border:2px solid #e2e8f0;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600}
+    nav.menu button.active, nav.menu button:hover{border-color:var(--secondary);box-shadow:0 4px 14px rgba(96,165,250,.25)}
+
+    section.page{display:none}
+    section.page.active{display:block}
+
+    .grid{display:grid;gap:16px}
+    .grid-2{grid-template-columns:repeat(2, minmax(0,1fr))}
+    @media (max-width: 800px){.grid-2{grid-template-columns:1fr}}
+
+    .card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+    .card h3{margin:0 0 8px}
+    .muted{color:#475569}
+
+    .pill{display:inline-block;background:#e0f2fe;border-radius:999px;padding:6px 10px;font-size:12px;margin-right:6px}
+
+    .prayer-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+    .prayer-tabs button{background:#fff;border:2px solid #e5e7eb;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
+    .prayer-tabs button.active, .prayer-tabs button:hover{border-color:var(--primary);box-shadow:0 4px 14px rgba(34,197,94,.25)}
+
+    .arabic{font-size:clamp(20px,3.5vw,30px);line-height:1.6;direction:rtl}
+    .latin{font-style:italic;margin-top:6px}
+    .audio-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+    audio{width:100%;max-width:340px}
+
+    footer{padding:30px 16px;text-align:center;color:#64748b}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🕌 Belajar Ibadah Harian – PAI SD</h1>
+    <p>Interaktif • Responsif • Dengan Audio Bacaan</p>
+  </header>
+
+  <main class="container">
+    <!-- HALAMAN UTAMA -->
+    <section id="home" class="hero page active">
+      <div class="card">
+        <h2 style="margin-top:0">Selamat datang, Adik-adik! 👋</h2>
+        <p class="muted">Ayo belajar <b>Sholat 5 Waktu</b> dan <b>Wudhu</b> dengan contoh bacaan (audio), teks Arab & terjemahan.
+        </p>
+        <button class="btn btn-primary" onclick="goTo('menu')">▶️ Mulai</button>
+      </div>
+    </section>
+
+    <!-- MENU UTAMA -->
+    <section id="menu" class="page">
+      <nav class="menu">
+        <button onclick="goTo('sholat')">🕰️ Sholat 5 Waktu</button>
+        <button onclick="goTo('wudhu')">💧 Wudhu</button>
+        <button onclick="goTo('tentang')">ℹ️ Tentang</button>
+      </nav>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>🕰️ Sholat 5 Waktu</h3>
+          <p class="muted">Pilih waktu sholat, lalu dengarkan contoh niatnya. Ada teks Arab, latin, dan terjemahan.</p>
+          <button class="btn btn-primary" onclick="goTo('sholat')">Buka ➜</button>
+        </div>
+        <div class="card">
+          <h3>💧 Tata Cara Wudhu</h3>
+          <p class="muted">Belajar langkah-langkah wudhu dengan niat dan petunjuk singkat.</p>
+          <button class="btn btn-primary" onclick="goTo('wudhu')">Buka ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOLAT 5 WAKTU -->
+    <section id="sholat" class="page">
+      <nav class="menu">
+        <button onclick="goTo('menu')">⬅️ Kembali</button>
+      </nav>
+      <div class="card">
+        <h2 style="margin:0 0 8px">🕰️ Niat Sholat 5 Waktu</h2>
+        <div class="prayer-tabs">
+          <button id="tab-subuh" class="active" onclick="selectPrayer('subuh')">Subuh</button>
+          <button id="tab-zuhur" onclick="selectPrayer('zuhur')">Zuhur</button>
+          <button id="tab-ashar" onclick="selectPrayer('ashar')">Ashar</button>
+          <button id="tab-maghrib" onclick="selectPrayer('maghrib')">Maghrib</button>
+          <button id="tab-isya" onclick="selectPrayer('isya')">Isya</button>
+        </div>
+        <div id="prayer-content">
+          <!-- konten terisi via JS dari PRAYERS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- WUDHU -->
+    <section id="wudhu" class="page">
+      <nav class="menu">
+        <button onclick="goTo('menu')">⬅️ Kembali</button>
+      </nav>
+      <div class="card">
+        <h2 style="margin:0 0 8px">💧 Niat & Langkah Wudhu</h2>
+        <div class="arabic">نَوَيْتُ الْوُضُوءَ لِرَفْعِ الْحَدَثِ الأَصْغَرِ فَرْضًا لِلّٰهِ تَعَالَى</div>
+        <div class="latin">Nawaitu al-wuḍū-a li raf‘al-ḥadaṡil-aṣghar farḍan lillāhi ta‘ālā.</div>
+        <p class="muted">Artinya: "Saya niat berwudhu untuk menghilangkan hadas kecil karena Allah Ta‘ala."</p>
+        <div class="audio-row">
+          <audio id="audio-wudhu" preload="auto">
+            <source src="audio/niat-wudhu.mp3" type="audio/mpeg" />
+          </audio>
+          <button class="btn btn-primary" onclick="playNiat('wudhu')">▶️ Putar Suara Niat Wudhu</button>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:14px">
+        <div class="card"><h3>1. Membaca basmalah</h3><p class="muted">"Bismillāh"</p></div>
+        <div class="card"><h3>2. Mencuci telapak tangan</h3><p class="muted">Sebanyak tiga kali.</p></div>
+        <div class="card"><h3>3. Berkumur dan istinsyaq</h3><p class="muted">Berkumur & menghisap air ke hidung lalu mengeluarkannya (3x).</p></div>
+        <div class="card"><h3>4. Membasuh wajah</h3><p class="muted">Dari batas rambut ke dagu & dari telinga ke telinga (3x).</p></div>
+        <div class="card"><h3>5. Membasuh tangan</h3><p class="muted">Hingga siku, dimulai kanan (3x).</p></div>
+        <div class="card"><h3>6. Mengusap kepala</h3><p class="muted">Termasuk telinga.</p></div>
+        <div class="card"><h3>7. Membasuh kaki</h3><p class="muted">Hingga mata kaki, dimulai kanan (3x).</p></div>
+        <div class="card"><h3>8. Tertib</h3><p class="muted">Urut sesuai sunnah.</p></div>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang" class="page">
+      <nav class="menu">
+        <button onclick="goTo('menu')">⬅️ Kembali</button>
+      </nav>
+      <div class="card">
+        <h2 style="margin:0 0 8px">ℹ️ Tentang Aplikasi</h2>
+        <p class="muted">Aplikasi web sederhana ini dibuat untuk membantu siswa SD belajar ibadah harian secara interaktif. Tersedia teks Arab, latin, terjemahan, dan tombol audio untuk memudahkan pelafalan.</p>
+        <span class="pill">Responsif</span>
+        <span class="pill">Ramah Anak</span>
+        <span class="pill">Dengan Audio</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 • PAI SD • Belajar Ibadah Harian
+  </footer>
+
+  <script>
+    // -------------------- Navigasi Halaman --------------------
+    function goTo(id){
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if(id==='sholat'){ selectPrayer(currentPrayer) }
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    // -------------------- Data Niat Sholat --------------------
+    const PRAYERS = {
+      subuh: {
+        title: 'Niat Sholat Subuh (2 rakaat)',
+        arabic: 'أُصَلِّي فَرْضَ الصُّبْحِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى',
+        latin: 'Ushallī farḍaṣ-ṣubḥi rak‘ataini mustaqbilal-qiblati adā’an lillāhi ta‘ālā.',
+        indo: 'Saya niat sholat fardhu Subuh dua rakaat menghadap kiblat karena Allah Ta‘ala.',
+        file: 'audio/niat-subuh.mp3'
+      },
+      zuhur: {
+        title: 'Niat Sholat Zuhur (4 rakaat)',
+        arabic: 'أُصَلِّي فَرْضَ الظُّهْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى',
+        latin: 'Ushallī farḍaẓ-ẓuhrī arba‘a raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.',
+        indo: 'Saya niat sholat fardhu Zuhur empat rakaat menghadap kiblat karena Allah Ta‘ala.',
+        file: 'audio/niat-zuhur.mp3'
+      },
+      ashar: {
+        title: 'Niat Sholat Ashar (4 rakaat)',
+        arabic: 'أُصَلِّي فَرْضَ الْعَصْرِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى',
+        latin: 'Ushallī farḍal-‘aṣri arba‘a raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.',
+        indo: 'Saya niat sholat fardhu Ashar empat rakaat menghadap kiblat karena Allah Ta‘ala.',
+        file: 'audio/niat-ashar.mp3'
+      },
+      maghrib: {
+        title: 'Niat Sholat Maghrib (3 rakaat)',
+        arabic: 'أُصَلِّي فَرْضَ الْمَغْرِبِ ثَلَاثَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى',
+        latin: 'Ushallī farḍal-maghribi ṯalāṯa raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.',
+        indo: 'Saya niat sholat fardhu Maghrib tiga rakaat menghadap kiblat karena Allah Ta‘ala.',
+        file: 'audio/niat-maghrib.mp3'
+      },
+      isya: {
+        title: 'Niat Sholat Isya (4 rakaat)',
+        arabic: 'أُصَلِّي فَرْضَ الْعِشَاءِ أَرْبَعَ رَكَعَاتٍ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى',
+        latin: 'Ushallī farḍal-‘ishā’i arba‘a raka‘ātin mustaqbilal-qiblati adā’an lillāhi ta‘ālā.',
+        indo: 'Saya niat sholat fardhu Isya empat rakaat menghadap kiblat karena Allah Ta‘ala.',
+        file: 'audio/niat-isya.mp3'
+      }
+    };
+
+    let currentPrayer = 'subuh';
+
+    function selectPrayer(key){
+      currentPrayer = key;
+      document.querySelectorAll('.prayer-tabs button').forEach(b=>b.classList.remove('active'));
+      const tab = document.getElementById('tab-'+key); if(tab) tab.classList.add('active');
+      const p = PRAYERS[key];
+      const html = `
+        <h3 style="margin:6px 0">${p.title}</h3>
+        <div class="arabic">${p.arabic}</div>
+        <div class="latin">${p.latin}</div>
+        <p class="muted">Artinya: "${p.indo}"</p>
+        <div class="audio-row">
+          <audio id="audio-${key}" preload="auto">
+            <source src="${p.file}" type="audio/mpeg" />
+          </audio>
+          <button class="btn btn-primary" onclick="playNiat('${key}')">▶️ Putar Suara Niat ${key.charAt(0).toUpperCase()+key.slice(1)}</button>
+        </div>
+      `;
+      document.getElementById('prayer-content').innerHTML = html;
+    }
+
+    // -------------------- Audio Helper + TTS Fallback --------------------
+    function playNiat(key){
+      const audio = document.getElementById('audio-'+key) || document.getElementById('audio-wudhu');
+      if(audio && audio.querySelector('source') && audio.querySelector('source').getAttribute('src')){
+        audio.currentTime = 0;
+        audio.play().catch(()=> {
+          // Jika autoplay diblokir, coba TTS
+          speakFallback(key);
+        });
+      } else {
+        speakFallback(key);
+      }
+    }
+
+    function speakFallback(key){
+      // Bacakan teks latin jika file audio belum tersedia
+      const utter = new SpeechSynthesisUtterance();
+      if(key==='wudhu'){
+        utter.text = 'Nawaitu al-wudhu-a li raf il hadatsil asghar fardan lillahi ta a la';
+      } else {
+        utter.text = PRAYERS[key]?.latin || 'Bacaan tidak tersedia';
+      }
+      utter.lang = 'id-ID'; // atau 'ar-SA' untuk aksen Arab jika tersedia
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    }
+
+    // Init default content
+    selectPrayer('subuh');
+  </script>
+</body>
+</html>
